@@ -58,9 +58,10 @@ p{color:var(--muted);margin:0 0 18px}
 .shot strong{font:700 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .shot i{width:42%;height:92px;border-radius:8px;background:linear-gradient(160deg,#9aa39a,#2a2f2b)}
 .sub{font-size:13.5px;color:var(--muted);margin:2px 0 0}
-.doc{margin-bottom:12px;padding:18px}
+.doc{padding:16px 0 0;margin-top:16px;border-top:1px solid rgba(0,0,0,.1)}
 .doc .m{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .doc h3{margin:0 0 2px;font-size:17px;letter-spacing:-.02em}.doc p{font-size:14px;margin:8px 0 14px}
+.doc:last-child p{margin-bottom:0}
 .doc .btn{padding:8px 14px;font-size:13px}
 .mail{display:flex;gap:10px;align-items:baseline;margin:0 0 18px;font-size:15px}
 .mail small{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--muted)}.mail a{text-decoration:underline;text-underline-offset:3px}
@@ -72,6 +73,16 @@ p{color:var(--muted);margin:0 0 18px}
 @media(max-width:960px){#stage video{left:75%;height:min(100%,102vw);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%),linear-gradient(to bottom,transparent 0%,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 18%),linear-gradient(to bottom,transparent 0%,#000 10%);mask-composite:intersect}#home .col{max-width:min(360px,50vw)}#home h1{font-size:clamp(34px,5.6vw,50px)}#home p{font-size:15px;max-width:100%}}
 @media(max-width:860px){nav{gap:6px;padding:6px 6px 6px 10px}.logo{font-size:12.5px;gap:6px}.links{font-size:11.5px;padding:2px}.links a{padding:5px 8px}nav .btn{padding:7px 11px;font-size:11.5px}}
 @media(max-width:640px){#stage video{left:50%;transform:translateX(-50%);width:100%;height:100%;object-position:50% 20%;-webkit-mask-image:none;mask-image:none;opacity:.45}#home .col{max-width:100%}#home p{font-size:16px}}
+.cv-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(17,18,16,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cv-modal[hidden]{display:none}
+.cv-box{width:min(900px,100%);height:min(88vh,960px);display:flex;flex-direction:column;background:rgba(244,245,241,.94);border:1px solid rgba(255,255,255,.7);border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.28)}
+.cv-bar{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid rgba(0,0,0,.08);flex-wrap:wrap}
+.cv-bar strong{font:600 13.5px "Inter Tight",Inter,sans-serif;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-bar .btn{padding:7px 12px;font-size:12.5px}
+.cv-close{width:34px;height:34px;border-radius:999px;border:0;background:rgba(0,0,0,.07);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.cv-close:hover{background:rgba(0,0,0,.13)}
+.cv-frame{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:640px){.cv-modal{padding:10px}.cv-box{height:92vh;border-radius:16px}.cv-bar{padding:8px 10px}.cv-bar strong{width:100%;margin-right:0}}
 </style>
 </head>
 <body>
@@ -85,7 +96,7 @@ p{color:var(--muted);margin:0 0 18px}
 <section id="home"><div class="in"><div class="col">
 <h1>Hi, I am<br>Tanvir Al Hasib.</h1>
 <p>Passionate about building smooth, reliable mobile apps — specializing in Flutter, clean state management, and user-centric interfaces.</p>
-<div class="btns"><a class="btn p" href="#projects">View Projects</a><a class="btn" href="#credentials">Resume (PDF) ↗</a></div>
+<div class="btns"><a class="btn p" href="#projects">View Projects</a><a class="btn" href="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a></div>
 </div></div></section>
 
 <section id="about"><div class="in"><div class="col card" style="padding:22px">
@@ -93,15 +104,15 @@ p{color:var(--muted);margin:0 0 18px}
 <h2>Flutter Developer & fast-learning builder.</h2>
 <p>Computer Science student at UIU with hands-on experience building Flutter apps using Dart, Provider, REST APIs, Dio, SQLite, Firebase and Google Maps — with responsive UIs, API integration and local persistence.</p>
 <div class="stats"><div><b>5</b><small>Projects<br>Built</small></div><div><b>13+</b><small>Technologies</small></div><div><b>UIU</b><small>CS<br>Student</small></div></div>
-<div class="btns"><a class="btn p" href="#credentials">Download Resume ↓</a><a class="btn" href="#credentials">View Credentials</a></div>
+<div class="btns"><a class="btn p" href="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf" download="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf">Download Resume ↓</a><a class="btn" href="#credentials">View Credentials</a></div>
 </div></div></section>
 
 <section id="skills"><div class="in"><div class="col card">
 <div class="eyebrow">Skills & Technologies</div>
 <h2>Modern mobile toolkit.</h2>
-<div class="acc"><button><span class="n">01</span><h3>Mobile Development</h3><span class="t">−</span></button><div class="b"><div class="chips"><span>Flutter</span><span>Dart</span><span>Provider</span><span>GoRouter</span><span>Google Maps</span></div></div></div>
-<div class="acc"><button><span class="n">02</span><h3>Backend & Data</h3><span class="t">−</span></button><div class="b"><div class="chips"><span>REST APIs</span><span>Dio</span><span>JSON</span><span>SQLite</span><span>Firebase</span><span>Cloud Firestore</span></div></div></div>
-<div class="acc"><button><span class="n">03</span><h3>Languages</h3><span class="t">−</span></button><div class="b"><div class="chips"><span>Dart</span><span>Java</span><span>Kotlin</span><span>JavaScript</span></div></div></div>
+<div class="acc"><button><span class="n">01</span><h3>Mobile Development</h3><span class="t">−</span></button><div class="b"><div class="chips"><span>Flutter</span><span>Dart</span><span>Android</span><span>Responsive UI</span><span>Material Design</span><span>Provider</span><span>GoRouter</span><span>Google Maps</span><span>Places API</span><span>Geolocator</span></div></div></div>
+<div class="acc"><button><span class="n">02</span><h3>Backend & Data</h3><span class="t">−</span></button><div class="b"><div class="chips"><span>REST APIs</span><span>Dio</span><span>HTTP</span><span>JSON</span><span>JWT</span><span>STOMP WebSocket</span><span>SQLite</span><span>SharedPreferences</span><span>Firebase</span><span>Cloud Firestore</span><span>FCM</span><span>Workmanager</span><span>Local Notifications</span></div></div></div>
+<div class="acc"><button><span class="n">03</span><h3>Languages & Tools</h3><span class="t">−</span></button><div class="b"><div class="chips"><span>Dart</span><span>Java</span><span>Kotlin</span><span>C</span><span>Python</span><span>JavaScript (basic)</span><span>Git</span><span>GitHub</span><span>Postman</span><span>Android Studio</span><span>VS Code</span></div></div></div>
 </div></div></section>
 
 <section id="projects"><div class="in"><div class="col card">
@@ -118,10 +129,11 @@ p{color:var(--muted);margin:0 0 18px}
 <div class="acc"><button><h3>Pixel Adventure</h3><span class="t">+</span></button><div class="b" hidden><p class="sub" style="margin-bottom:12px">2D game in progress</p><div class="shot"><div><strong>Pixel Adventure<br>Flame Game</strong><i></i></div></div><p style="font-size:14.5px">Learning Flame: components, camera, level loading and sprite animation.</p><div class="chips" style="margin-bottom:14px"><span>Flutter</span><span>Flame</span></div><a class="btn p" href="https://github.com/TanvirAlHasib/pixel_adventure_game">GitHub ↗</a></div></div>
 </div></div></section>
 
-<section id="credentials"><div class="in"><div class="col">
-<div class="card" style="margin-bottom:12px"><div class="eyebrow">Credentials & Documents</div><h2 style="margin-bottom:0">Education & resume.</h2></div>
-<div class="card doc"><div class="m"><span>Resume / CV</span><span>2026</span></div><h3>Tanvir Al Hasib — Flutter Developer Resume</h3><p>Curriculum vitae covering Flutter projects, skills and education.</p><div class="btns"><a class="btn p" href="#">View PDF ↗</a><a class="btn" href="#">Download ↓</a></div></div>
-<div class="card doc"><div class="m"><span>Education</span><span>Undergraduate</span></div><h3>B.Sc. in Computer Science</h3><p>United International University (UIU).</p></div>
+<section id="credentials"><div class="in"><div class="col card" style="padding:22px">
+<div class="eyebrow">Credentials & Documents</div>
+<h2 style="margin-bottom:0">Education & resume.</h2>
+<div class="doc"><div class="m"><span>Resume / CV</span><span>2026</span></div><h3>Tanvir Al Hasib — Flutter Developer Resume</h3><p>Curriculum vitae covering Flutter projects, skills and education.</p><div class="btns"><button class="btn p" type="button" id="previewCv">Preview CV</button><a class="btn" href="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf" target="_blank" rel="noopener">View PDF ↗</a><a class="btn" href="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf" download="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf">Download ↓</a></div></div>
+<div class="doc"><div class="m"><span>Education</span><span>Expected 2028</span></div><h3>B.Sc. in CSE</h3><p>United International University (UIU).</p></div>
 </div></div></section>
 
 <section id="contact"><div class="in"><div class="col card" style="padding:24px">
@@ -133,6 +145,12 @@ p{color:var(--muted);margin:0 0 18px}
 <div class="foot"><span class="mono">TH</span><span>© 2026 Tanvir Al Hasib</span><div class="r"><a href="https://github.com/TanvirAlHasib">GitHub</a><a href="https://www.linkedin.com/in/tanvir-al-hasib">LinkedIn</a><a href="#home">TOP ↑</a></div></div>
 </div></div></section>
 </main>
+<div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-label="Resume preview" hidden>
+<div class="cv-box">
+<div class="cv-bar"><strong>Tanvir_Al_Hasib_Flutter_Developer_CV.pdf</strong><a class="btn" href="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf" target="_blank" rel="noopener">Open ↗</a><a class="btn p" href="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf" download="Tanvir_Al_Hasib_Flutter_Developer_CV.pdf">Download ↓</a><button class="cv-close" type="button" id="closeCv" aria-label="Close preview">×</button></div>
+<iframe class="cv-frame" id="cvFrame" title="Tanvir Al Hasib Resume PDF"></iframe>
+</div>
+</div>
 <script>
 (function(){
 var st=document.getElementById('stage'),v=document.getElementById('bg'),mk=document.getElementById('mark'),nav=document.getElementById('bar');
@@ -189,6 +207,12 @@ var c=document.getElementById('copy');
 c.addEventListener('click',function(){var m='alhasibtanvir0@gmail.com';
  try{navigator.clipboard.writeText(m).then(function(){c.textContent='Copied ✓'},function(){c.textContent=m})}catch(e){c.textContent=m}
  setTimeout(function(){c.textContent='Copy Email'},2000)});
+var cvM=document.getElementById('cvModal'),cvF=document.getElementById('cvFrame'),cvOpen=document.getElementById('previewCv'),cvClose=document.getElementById('closeCv');
+function setCv(open){if(!cvM)return;if(open&&cvF&&!cvF.getAttribute('src'))cvF.src='Tanvir_Al_Hasib_Flutter_Developer_CV.pdf#view=FitH';cvM.hidden=!open;document.body.style.overflow=open?'hidden':''}
+if(cvOpen)cvOpen.addEventListener('click',function(){setCv(true)});
+if(cvClose)cvClose.addEventListener('click',function(){setCv(false)});
+if(cvM)cvM.addEventListener('click',function(e){if(e.target===cvM)setCv(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&cvM&&!cvM.hidden)setCv(false)});
 })();
 </script>
 </body>
